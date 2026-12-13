@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aerospace news monitoring pipeline</title>
+    <meta name="claude:search" content="A project write-up about a multi agent LLM pipeline that ingests news feeds, extracts entities into structured JSON, removes duplicates with embeddings and routes alerts. Plain article page with sections and bullet lists.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<div class="container">
+<article class="post">
+<a class="link-gray back" href="../index.html">← home</a>
+<h1>A pipeline of LLM agents for aerospace news monitoring</h1>
+<p class="meta">Cyient · Software Engineering Intern · Python, LLMs, embeddings · Aug 2026 to Oct 2026</p>
+
+<p>During my internship at Cyient I worked on an RTX / Pratt &amp; Whitney engine maintenance (MRO) proof of value.
+Part of it was keeping maintenance teams aware of news that matters to them without reading every feed by hand.</p>
+
+<h3>How it works</h3>
+<ul>
+    <li><b>Ingestion:</b> pulls articles from RSS feeds and NewsAPI.</li>
+    <li><b>Entity extraction:</b> an LLM reads each article and returns the entities it mentions as structured
+        JSON, so the rest of the pipeline works on clean fields instead of free text.</li>
+    <li><b>Deduplication:</b> the same story from several outlets is merged using embeddings, so people get one
+        alert per event.</li>
+    <li><b>Routing:</b> alerts go to the stakeholders they're relevant to.</li>
+</ul>
+
+<h3>Scoping an open ended problem</h3>
+<p>The brief started out ambiguous. I mapped the engine maintenance workflow end to end and identified where
+automation could replace manual work, then broke the proof of value into concrete steps.</p>
+
+</article>
+<footer>© 2026 Vijay Kuncham</footer>
+</div>
+</body>
+</html>

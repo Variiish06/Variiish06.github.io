@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeliriumWatch</title>
+    <meta name="claude:search" content="A project write-up about an explainable machine learning early warning system for ICU delirium, trained on MIMIC-IV data, with a Flask dashboard and SHAP explanations. Plain article page with sections and bullet lists.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<div class="container">
+<article class="post">
+<a class="link-gray back" href="../index.html">← home</a>
+<h1>DeliriumWatch: an explainable early warning system for ICU delirium</h1>
+<p class="meta">Team research project · Python, Flask, XGBoost, SHAP · MIMIC-IV · <a class="link-blue" href="https://github.com/Variiish06/DeliriumWatch">github</a></p>
+
+<p>Delirium is common in ICU patients and is easy to miss. DeliriumWatch estimates each patient's risk of
+developing it and shows clinicians why, so a prediction can be checked rather than taken on trust.</p>
+
+<h3>Our novel feature: Nighttime Intervention Density (NID)</h3>
+<p>ICU delirium prediction work has largely left out sleep disruption, because no EHR records sleep quality
+directly. We built NID as a proxy for it from the timestamps of nursing events in MIMIC-IV:</p>
+<p class="text-center"><b>NID</b> = nursing events between 10 PM and 6 AM ÷ all nursing events in the observation window</p>
+<p>That gives a score from 0 to 1 that compares fairly across patients, however long their ICU stay.</p>
+<ul>
+    <li><b>Separates patients:</b> mean NID of 0.3550 for delirious patients against 0.3338 for others
+        (Mann Whitney U, p &lt; 0.0001).</li>
+    <li><b>Top predictor:</b> ranked #1 of 27 features by SHAP importance.</li>
+    <li><b>Adds real signal:</b> removing it lowers AUROC by 0.0292 on a random split and 0.0243 under temporal
+        validation.</li>
+    <li><b>Holds up as we cleaned the data:</b> it rose from SHAP rank #4 in our first pipeline to #1 as
+        confounding features were removed.</li>
+</ul>
+
+<h3>What we built</h3>
+<ul>
+    <li><b>Data pipeline:</b> 25,843 ICU stays from MIMIC-IV, the deidentified critical care database from Beth
+        Israel Deaconess Medical Center.</li>
+    <li><b>Model:</b> XGBoost on 27 features including NID, evaluated with temporal validation (trained on earlier stays, tested on later ones),
+        reaching 0.8539 AUROC.</li>
+    <li><b>Explanations:</b> SHAP values for every prediction, so the dashboard shows which factors pushed a
+        patient's risk up or down.</li>
+    <li><b>Dashboard:</b> a Flask web app that brings the risk score and its explanation together.</li>
+</ul>
+
+<h3>What's next</h3>
+<p>We're working toward publication, including validating the model beyond a single dataset.</p>
+
+</article>
+<footer>© 2026 Vijay Kuncham</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idempotent payments for Namma Mentors</title>
+    <meta name="claude:search" content="A project write-up about a payment backend that processes orders without double charges, using webhook reconciliation and idempotent fulfilment. Plain article page with a title, short sections and bullet lists.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<div class="container">
+<article class="post">
+<a class="link-gray back" href="../index.html">← home</a>
+<h1>Payments that never charge twice</h1>
+<p class="meta">Namma Mentors · Razorpay, Node.js, Next.js, PostgreSQL/Supabase · Apr 2026 to present</p>
+
+<p>Namma Mentors is a KCET college counseling platform where 2,000+ students in Karnataka have signed up and 1,000+ use it. Students pay for
+counseling products such as the Option List Generator, so the payment path has to be correct every time. I built
+the backend on Razorpay, and it has processed 330+ paid orders in production.</p>
+
+<h3>The problem</h3>
+<p>Payment providers deliver events at least once. A webhook can arrive twice, arrive late, or arrive after the
+student has already retried from the browser. If fulfilment simply runs on every event, the same student can be
+charged or served twice.</p>
+
+<h3>What I built</h3>
+<ul>
+    <li><b>Reconciliation from webhooks:</b> each payment's status is reconciled from Razorpay's webhook events
+        before the order moves forward.</li>
+    <li><b>Idempotent fulfilment:</b> each order is fulfilled once, however many times its payment event is
+        delivered or retried.</li>
+    <li><b>The full order flow:</b> from checkout through confirmation to delivering the product, inside a platform
+        with authentication, REST APIs and automated PDF reports.</li>
+</ul>
+
+<h3>Result</h3>
+<p>330+ paid orders processed in production, with retried or duplicate payment events never causing a double
+charge or a double delivery.</p>
+
+<h3>What's next</h3>
+<p>I'm going deeper on the same ideas (idempotency, retries, crash recovery) in a trade execution engine I'm
+building to learn distributed systems properly.</p>
+
+</article>
+<footer>© 2026 Vijay Kuncham</footer>
+</div>
+</body>
+</html>
