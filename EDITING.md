@@ -8,7 +8,7 @@ Plain HTML and Bootstrap 4 from a CDN. There is no build step: edit a file, comm
 - `notes/index.html`: the list of monthly notes
 - `notes/2026-12.html`: the December note, also the template for new months
 - `css/styles.css`: styles
-- `imgs/profile.jpg`: profile photo (512x512, shown as a circle)
+- `imgs/profile.jpg`: profile photo (512x512, shown as a circle). Hidden on the homepage for now.
 - `pdfs/Venkata_Kuncham_Resume.pdf`: the resume the "resume" link opens
 
 ## Editing on github.com
@@ -30,6 +30,11 @@ Open a file, tap the pencil icon (Edit), make the change, then tap **Commit chan
 1. Open `index.html` and edit it.
 2. Find the line that starts with `<!-- notes link hidden`. Delete that line's opening `<!-- notes link hidden until the first post is written:` text, and delete the ` -->` at the end of the next line, so only the `notes` link line is left.
 3. Commit.
+
+## Show the profile photo again
+1. Open `index.html` and edit it.
+2. Find the line `<!-- profile photo hidden for now:`. Delete that line, and delete the ` -->` at the end of the `<img` line under it.
+3. Commit. To use a new photo, upload it to `imgs` as `profile.jpg` first.
 
 ## Add a project
 1. Open `index.html` and edit it.

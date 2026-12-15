@@ -20,7 +20,7 @@ index.html          homepage
 projects/           project write-ups
 notes/              monthly notes
 css/styles.css      styles
-imgs/profile.jpg    profile photo
+imgs/profile.jpg    profile photo (hidden on the site for now)
 pdfs/               resume
 ```
 

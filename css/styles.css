@@ -7,6 +7,7 @@ body {
 }
 .jumbotron { margin-bottom: 0; padding: 2rem 2rem; background-color: #fff; }
 .jumbotron img { border-radius: 50%; padding: 20px; max-width: 100%; height: auto; }
+.jumbotron h1 { margin-bottom: 1.5rem; }
 .lead { max-width: 720px; margin-left: auto; margin-right: auto; }
 h5 { margin-top: 1.6rem; line-height: 1.4; }
 .project p { max-width: 900px; }
